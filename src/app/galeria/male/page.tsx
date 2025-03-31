@@ -2,23 +2,31 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
-import leftArrow from '../../../../public/filled_la.png';
-import rightArrow from '../../../../public/filled_ra.png';
 
 const smallImages = [
-	'/strona_m/e_albo_nie.jpg',
-	'/strona_m/gdy_sie_konczy_dzien.jpg',
-	'/strona_m/holo1.jpg',
-	'/strona_m/holo2.jpg',
-	'/strona_m/lux0.jpg',
-	'/strona_m/lux1.jpg',
-	'/strona_m/lux2.jpg',
-	'/strona_m/lux3.jpg',
-	'/strona_m/lux5.jpg',
-	'/strona_m/samson.jpg',
-	'/strona_m/tors_h.jpg',
-	'/strona_m/zeppelin2.jpg',
-	'/strona_m/zeppelin1.jpg',
+	'/strona_m/e-albo-i-nie-linoryt.jpg',
+	'/strona_m/gdy-sie-konczy-dzien-linoryt.jpg',
+	'/strona_m/lux-in-tenebris-1a.jpg',
+	'/strona_m/lux-in-tenebris-1.jpg',
+	'/strona_m/lux-in-tenebris-2.jpg',
+	'/strona_m/lux-in-tenebris-3.jpg',
+	'/strona_m/lux-in-tenebris-5.jpg',
+	'/strona_m/zrodlo-albo-lzy-samsona-linoryt.jpg',
+	'/strona_m/tors-h-linoryt.jpg',
+	'/strona_m/wielkie-czarne-slonce-albo-zeppelin-2.jpg',
+];
+
+const imageCaptions = [
+	'Marek Basiul, E. albo i nie, linoryt, 2003',
+	'Marek Basiul, Gdy się kończy dzień, linoryt, druk pusty, 1992',
+	'Marek Basiul, Lux in tenebris Ia, linoryt, 2016',
+	'Marek Basiul, Lux in tenebris I, linoryt, druk pusty, 2016',
+	'Marek Basiul, Lux in tenebris II, linoryt, druk pusty, 2016',
+	'Marek Basiul, Lux in tenebris III, linoryt barwny, druk pusty, 2016',
+	'Marek Basiul, Lux in tenebris V, linoryt, druk pusty, 2017',
+	'Marek Basiul, Źródło albo łzy Samsona, linoryt, druk pusty, 2003',
+	'Marek Basiul, Tors H., linoryt, druk pusty, 2002',
+	'Marek Basiul, Wielkie czarne słońce albo Zeppelin II, linoryt, druk pusty, 1994',
 ];
 
 const Male: React.FC = () => {
@@ -33,95 +41,94 @@ const Male: React.FC = () => {
 
 	return (
 		<div className="h-screen flex flex-col justify-between bg-dark bg-opacity-90 py-6 px-4 sm:px-6">
-			<h2 className="text-3xl font-bold text-center text-beigeLight mb-6">
-				Galeria Małej Formy
-			</h2>
-
+			{/* Nawigacja - Powrót do galerii */}
 			<nav className="mb-6 flex justify-center gap-4 flex-wrap">
-				<Link
-					href="/galeria/exlibrys"
-					className="text-beigeLight font-semibold rounded-md p-3 bg-darkLight  hover:text-white transition"
-				>
-					Exlibrys
-				</Link>
-				<Link
-					href="/galeria/duze"
-					className="text-beigeLight font-semibold rounded-md p-3 bg-darkLight  hover:text-white transition"
-				>
-					Duże Formy
-				</Link>
-				<Link
-					href="/galeria/wielkoformatowe"
-					className="text-beigeLight font-semibold rounded-md p-3 bg-darkLight  hover:text-white transition"
-				>
-					Wielkoformatowe
-				</Link>
-			</nav>
-
-			<div className="relative w-full flex justify-center items-center">
-				<div className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 z-10 hidden sm:block">
-					<button
-						onClick={prevImage}
-						className="p-4 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-80 transition"
-					>
-						<Image src={leftArrow} alt="Poprzednie" width={50} height={50} />
-					</button>
-				</div>
-
-				<div className="w-full flex justify-center items-center overflow-x-auto">
-					<div className="flex sm:flex-nowrap flex-wrap justify-center items-center sm:gap-4 gap-6">
-						<Image
-							src={smallImages[currentIndex]}
-							alt={`Małe Formy ${currentIndex + 1}`}
-							className="rounded-lg shadow-lg max-w-full sm:max-w-[800px] max-h-[500px] sm:max-h-[600px] object-contain transition-all duration-300 ease-in-out"
-							width={800}
-							height={600}
-							quality={75}
-							priority
-						/>
-					</div>
-				</div>
-
-				<div className="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 z-10 hidden sm:block">
-					<button
-						onClick={nextImage}
-						className="p-4 bg-black bg-opacity-50 text-white rounded-full hover:bg-opacity-80 transition"
-					>
-						<Image src={rightArrow} alt="Następne" width={50} height={50} />
-					</button>
-				</div>
-			</div>
-
-			<div className="mt-4 flex justify-center sm:overflow-x-auto sm:whitespace-nowrap gap-2 flex-wrap sm:flex-nowrap">
-				{smallImages.map((src, index) => (
-					<button
-						key={index}
-						onClick={() => setCurrentIndex(index)}
-						className={`border-2 rounded-lg overflow-hidden ${
-							currentIndex === index
-								? 'border-beigeLight'
-								: 'border-transparent'
-						} hover:border-beigeLight transition`}
-					>
-						<Image
-							src={src}
-							alt={`Miniatura ${index + 1}`}
-							className="w-24 h-16 object-cover rounded-lg"
-							width={100}
-							height={66}
-							quality={75}
-						/>
-					</button>
-				))}
-			</div>
-
-			<div className="mt-8 text-center">
 				<Link
 					href="/#galeria"
 					className="px-6 py-3 bg-beigeLight text-dark font-bold rounded-lg shadow-md hover:bg-opacity-80 transition"
 				>
 					Powrót do galerii
 				</Link>
+			</nav>
+
+			{/* Główna karuzela z dużymi obrazkami */}
+			<div className="relative w-full flex justify-center items-center cursor-pointer">
+				{/* Poprzedni obrazek */}
+				<div
+					className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 opacity-30 cursor-pointer text-center"
+					onClick={prevImage}
+				>
+					<div className="relative">
+						<Image
+							src={
+								smallImages[ 
+									currentIndex === 0 ? smallImages.length - 1 : currentIndex - 1
+								]
+							}
+							alt={
+								imageCaptions[
+									currentIndex === 0 ? smallImages.length - 1 : currentIndex - 1
+								]
+							}
+							className="max-w-full sm:max-w-[600px] max-h-[400px] sm:max-h-[500px] object-contain transition-all duration-300 ease-in-out transform scale-75"
+							width={600}
+							height={400}
+							quality={75}
+						/>
+						{/* Tekst "Zobacz" po lewej stronie */}
+						<div className="absolute left-0 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-40 px-4 py-2">
+							<p className="text-beigeLight font-bold text-xl">Zobacz</p>
+						</div>
+					</div>
+				</div>
+
+				{/* Główny obrazek */}
+				<div className="w-full flex justify-center items-center overflow-hidden">
+					<Image
+						src={smallImages[currentIndex]}
+						alt={imageCaptions[currentIndex]}
+						className="max-w-full sm:max-w-[900px] max-h-[600px] sm:max-h-[700px] object-contain transition-all duration-300 ease-in-out z-20 transform scale-100"
+						width={900}
+						height={700}
+						quality={75}
+						priority
+						onClick={nextImage}
+					/>
+				</div>
+
+				{/* Następny obrazek */}
+				<div
+					className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 opacity-30 cursor-pointer text-center"
+					onClick={nextImage}
+				>
+					<div className="relative">
+						<Image
+							src={
+								smallImages[
+									currentIndex === smallImages.length - 1 ? 0 : currentIndex + 1
+								]
+							}
+							alt={
+								imageCaptions[
+									currentIndex === smallImages.length - 1 ? 0 : currentIndex + 1
+								]
+							}
+							className="max-w-full sm:max-w-[600px] max-h-[400px] sm:max-h-[500px] object-contain transition-all duration-300 ease-in-out transform scale-75"
+							width={600}
+							height={400}
+							quality={75}
+						/>
+						{/* Tekst "Zobacz" po prawej stronie */}
+						<div className="absolute right-0 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-40 px-4 py-2">
+							<p className="text-beigeLight font-bold text-xl">Zobacz</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			{/* Podpis dla głównego obrazka */}
+			<div className="text-center mt-4 text-white">
+				<p className="text-lg">{imageCaptions[currentIndex]}</p>
 			</div>
 		</div>
 	);

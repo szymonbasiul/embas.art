@@ -6,10 +6,10 @@ export default {
 		extend: {
 			container: { center: true },
 			colors: {
-				beige: '#ac9b84',
-				beigeLight: '#d5c7b5',
-				dark: '#171410',
-				darkLight: '#2e2b27',
+				brown: '#8B5E3C',
+				beigeLight: '#F9F9F9',
+				dark: '#222222',
+				darkLight: '#333333',
 				gray: '#8b8987',
 			},
 		},

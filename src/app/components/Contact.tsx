@@ -1,27 +1,56 @@
 'use client';
-import { FormEvent } from 'react';
+import { FormEvent, useState } from 'react';
 import mail from '../../../public/mail.svg';
+import work from '../../../public/briefcase.svg';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Contact() {
+	// Stan do przechowywania informacji o statusie wysyłki
+	const [status, setStatus] = useState<string>('');
+
+	// Funkcja do obsługi wysyłania formularza
 	async function handleSubmit(e: FormEvent<HTMLFormElement>) {
 		e.preventDefault();
-		const response = await fetch('https://api.web3forms.com/submit', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				Accept: 'application/json',
-			},
-			body: JSON.stringify({
-				access_key: '53d7d26d-b44b-4c9d-86c9-6f8818f33d2d',
-				name: (e.target as HTMLFormElement).name.valueOf,
-				email: (e.target as HTMLFormElement).email.value,
-				message: (e.target as HTMLFormElement).message.value,
-			}),
-		});
-		const result = await response.json();
-		if (result.success) {
-			console.log(result);
+
+		const form = e.currentTarget;
+		const nameInput = form.elements.namedItem('name') as HTMLInputElement;
+		const emailInput = form.elements.namedItem('email') as HTMLInputElement;
+		const messageInput = form.elements.namedItem(
+			'message'
+		) as HTMLTextAreaElement;
+
+		// Sprawdzamy, czy formularz istnieje
+		if (!form || !nameInput || !emailInput || !messageInput) {
+			console.error('Błąd: Formularz lub jego elementy nie są dostępne.');
+			return;
+		}
+
+		const formData = {
+			name: nameInput.value,
+			email: emailInput.value,
+			message: messageInput.value,
+		};
+
+		try {
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(formData),
+			});
+
+			const result = await response.json();
+			if (response.ok) {
+				setStatus('Wiadomość została wysłana pomyślnie!');
+				form.reset(); // Resetowanie formularza
+			} else {
+				setStatus(`Błąd: ${result.error || 'Nie udało się wysłać wiadomości'}`);
+			}
+		} catch (error) {
+			setStatus('Błąd sieci. Spróbuj ponownie później.');
+			console.error('Błąd sieci:', error);
 		}
 	}
 
@@ -38,7 +67,7 @@ export default function Contact() {
 
 				{/* Treść formularza kontaktowego */}
 				<div className="flex justify-center items-center w-full">
-					<div className="max-w-4xl w-full bg-white p-8 rounded-xl shadow-lg">
+					<div className="max-w-4xl w-full p-8">
 						{/* Podtytuł */}
 						<p className="text-center text-dark font-semibold text-lg mb-6">
 							Masz pytania, sugestie lub chcesz nawiązać kontakt? Napisz do
@@ -46,10 +75,33 @@ export default function Contact() {
 						</p>
 
 						{/* Informacje kontaktowe */}
-						<div className="flex flex-col items-center space-y-4 text-center mb-6">
-							<div className="flex items-center gap-2">
-								<Image rel="icon" src={mail} alt="Mail icon" sizes="any" />
-								<span className="text-dark font-medium">embas@wp.pl</span>
+						<div className="flex flex-col space-y-4 max-w-lg mx-auto mb-6">
+							<div className="flex gap-2">
+								<Image
+									src={work}
+									alt="Ikona adresu pracy artysty"
+									sizes="any"
+									loading="lazy"
+								/>
+								<p className="text-dark font-medium">
+									Uniwersytet Mikołaja Kopernika, Wydział Sztuk Pięknych, <br />
+									ul. Sienkiewicza 30/32, 87-100 Toruń
+								</p>
+							</div>
+							<div className="flex gap-2">
+								<Image
+									src={mail}
+									alt="Ikona adresu e-mail artysty"
+									sizes="any"
+								/>
+								<p className="text-dark font-medium">
+									<Link
+										href="mailto:embas@wp.pl"
+										className="text-dark font-medium"
+									>
+										embas@wp.pl
+									</Link>
+								</p>
 							</div>
 						</div>
 
@@ -67,8 +119,9 @@ export default function Contact() {
 									id="name"
 									name="name"
 									placeholder="Podaj swoje imię"
-									className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dark"
+									className="w-full p-3 border border-gray-300 rounded-md"
 									required
+									aria-label="Imię"
 								/>
 							</div>
 							<div className="form-group">
@@ -80,8 +133,9 @@ export default function Contact() {
 									id="email"
 									name="email"
 									placeholder="Podaj swój adres e-mail"
-									className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dark"
+									className="w-full p-3 border border-gray-300 rounded-md"
 									required
+									aria-label="Adres e-mail"
 								/>
 							</div>
 							<div className="form-group">
@@ -92,17 +146,25 @@ export default function Contact() {
 									id="message"
 									name="message"
 									placeholder="Napisz wiadomość"
-									className="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-dark"
+									className="w-full p-3 border border-gray-300 rounded-md"
 									required
+									aria-label="Wiadomość"
 								/>
 							</div>
 							<button
 								type="submit"
-								className="w-full p-3 text-white bg-dark bg-opacity-75 rounded-md hover:bg-darkLight transition duration-300 uppercase font-bold"
+								className="w-full p-3 text-beigeLight bg-brown hover:bg-opacity-75 rounded-md hover:bg-brown transition duration-300 uppercase font-bold"
 							>
 								Wyślij
 							</button>
 						</form>
+
+						{/* Status formularza */}
+						{status && (
+							<div className="mt-4 text-center text-lg font-semibold text-dark">
+								{status}
+							</div>
+						)}
 					</div>
 				</div>
 			</div>
