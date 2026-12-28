@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from 'next/font/google';
 import MotionProvider from '@/components/MotionProvider';
 import CookieNotice from '@/components/CookieNotice';
+import ScrollTop from '@/components/ScrollTop';
 import './globals.css';
 
 const display = Cormorant_Garamond({
@@ -107,6 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 				/>
 				<MotionProvider>
 					{children}
+					<ScrollTop />
 					<CookieNotice />
 				</MotionProvider>
 			</body>

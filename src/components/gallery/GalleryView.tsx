@@ -84,6 +84,18 @@ export default function GalleryView({ slug }: { slug: string }) {
 		const saved = localStorage.getItem('gallery-view');
 		if (saved === 'grid' || saved === 'line') setView(saved);
 	}, []);
+
+	// Suszarnia tylko na większych ekranach — na telefonie prace są za małe, zostaje teka
+	const [wide, setWide] = useState<boolean | null>(null);
+	useEffect(() => {
+		const mq = window.matchMedia('(min-width: 768px)');
+		const update = () => setWide(mq.matches);
+		update();
+		mq.addEventListener('change', update);
+		return () => mq.removeEventListener('change', update);
+	}, []);
+	const active: View = wide ? view : 'grid';
+
 	const choose = (v: View) => {
 		setView(v);
 		localStorage.setItem('gallery-view', v);
@@ -92,7 +104,7 @@ export default function GalleryView({ slug }: { slug: string }) {
 	return (
 		<div
 			className={`relative bg-ink text-paper ${
-				view === 'line' ? 'flex h-[100svh] flex-col overflow-hidden' : 'min-h-[100svh]'
+				active === 'line' ? 'flex h-[100svh] flex-col overflow-hidden' : 'min-h-[100svh]'
 			}`}
 		>
 			{/* Delikatne światło reflektora na ścianie pracowni */}
@@ -132,7 +144,7 @@ export default function GalleryView({ slug }: { slug: string }) {
 				<div
 					role="group"
 					aria-label="Widok galerii"
-					className="relative flex rounded-full border border-paper/15 p-1 text-xs"
+					className="relative hidden rounded-full border border-paper/15 p-1 text-xs md:flex"
 				>
 					{(
 						[
@@ -144,12 +156,12 @@ export default function GalleryView({ slug }: { slug: string }) {
 							key={v}
 							type="button"
 							onClick={() => choose(v)}
-							aria-pressed={view === v}
+							aria-pressed={active === v}
 							className={`relative rounded-full px-4 py-2 tracking-wide transition-colors ${
-								view === v ? 'text-ink' : 'text-graphite-light hover:text-paper'
+								active === v ? 'text-ink' : 'text-graphite-light hover:text-paper'
 							}`}
 						>
-							{view === v && (
+							{active === v && (
 								<motion.span
 									layoutId="view-pill"
 									className="absolute inset-0 rounded-full bg-paper"
@@ -163,20 +175,22 @@ export default function GalleryView({ slug }: { slug: string }) {
 			</header>
 
 			<AnimatePresence mode="wait">
-				<motion.main
-					key={view}
-					className={view === 'line' ? 'relative flex min-h-0 flex-1 flex-col' : 'relative'}
-					initial={{ opacity: 0 }}
-					animate={{ opacity: 1 }}
-					exit={{ opacity: 0 }}
-					transition={{ duration: 0.4 }}
-				>
-					{view === 'line' ? (
-						<DryingLine portfolio={portfolio} next={next} onOpen={setOpen} />
-					) : (
-						<Grid portfolio={portfolio} onOpen={setOpen} />
-					)}
-				</motion.main>
+				{wide !== null && (
+					<motion.main
+						key={active}
+						className={active === 'line' ? 'relative flex min-h-0 flex-1 flex-col' : 'relative'}
+						initial={{ opacity: 0 }}
+						animate={{ opacity: 1 }}
+						exit={{ opacity: 0 }}
+						transition={{ duration: 0.4 }}
+					>
+						{active === 'line' ? (
+							<DryingLine portfolio={portfolio} next={next} onOpen={setOpen} />
+						) : (
+							<Grid portfolio={portfolio} onOpen={setOpen} />
+						)}
+					</motion.main>
+				)}
 			</AnimatePresence>
 
 			<AnimatePresence>
