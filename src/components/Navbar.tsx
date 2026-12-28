@@ -85,7 +85,16 @@ export default function Navbar({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
 					<Link
 						href="/"
 						className="group flex items-baseline gap-3"
-						onClick={() => setOpen(false)}
+						onClick={(e) => {
+							setOpen(false);
+							// Na stronie głównej płynnie przewiń na górę, jak przycisk „do góry”
+							if (isHome) {
+								e.preventDefault();
+								const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+								window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+								if (window.location.hash) history.replaceState(null, '', '/');
+							}
+						}}
 						aria-label="Marek Basiul — strona główna"
 					>
 						<span className="font-display text-2xl font-light leading-none tracking-tight md:text-[1.7rem]">

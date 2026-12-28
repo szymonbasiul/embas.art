@@ -147,10 +147,10 @@ export default function Portfolios() {
 										{String(p.works.length).padStart(2, '0')} prac
 									</span>
 									<span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-paper/20 transition-colors duration-500 group-hover:border-cinnabar group-hover:bg-cinnabar">
-										<svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-500 ease-press group-hover:translate-x-[150%]" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+										<svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-500 ease-press group-hover:translate-x-[250%]" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
 											<path d="M4 12h16m-6-6 6 6-6 6" />
 										</svg>
-										<svg viewBox="0 0 24 24" className="absolute h-4 w-4 -translate-x-[150%] transition-transform duration-500 ease-press group-hover:translate-x-0" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+										<svg viewBox="0 0 24 24" className="absolute h-4 w-4 -translate-x-[250%] transition-transform duration-500 ease-press group-hover:translate-x-0" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
 											<path d="M4 12h16m-6-6 6 6-6 6" />
 										</svg>
 									</span>
@@ -194,7 +194,7 @@ export default function Portfolios() {
 												immediate
 												duration={700}
 												cell={6}
-												className="block object-cover"
+												className="block max-w-none object-cover"
 												style={
 													w.w >= w.h
 														? { width: '16rem', aspectRatio: `${w.w} / ${w.h}` }
