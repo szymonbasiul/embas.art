@@ -1,87 +1,111 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond, Manrope, IBM_Plex_Mono } from 'next/font/google';
+import MotionProvider from '@/components/MotionProvider';
 import './globals.css';
 
+const display = Cormorant_Garamond({
+	subsets: ['latin', 'latin-ext'],
+	weight: ['300', '400', '500'],
+	style: ['normal', 'italic'],
+	variable: '--font-display',
+	display: 'swap',
+});
+
+const sans = Manrope({
+	subsets: ['latin', 'latin-ext'],
+	variable: '--font-sans',
+	display: 'swap',
+});
+
+const mono = IBM_Plex_Mono({
+	subsets: ['latin', 'latin-ext'],
+	weight: ['400', '500'],
+	variable: '--font-mono',
+	display: 'swap',
+});
+
+const description =
+	'Marek Basiul — artysta grafik, linorytnik, profesor Uniwersytetu Mikołaja Kopernika w Toruniu. Linoryty, druk pusty, druk transferowy, exlibrisy.';
+
 export const metadata: Metadata = {
-	title: 'Marek Basiul - Artysta grafik',
-	description:
-		'Strona Marka Basiula - Artysty grafika, profesora Uniwersytetu Mikołaja Kopernika w Toruniu.',
 	metadataBase: new URL('https://mbasiul.art'),
+	title: {
+		default: 'Marek Basiul — Artysta grafik',
+		template: '%s | Marek Basiul',
+	},
+	description,
+	keywords: [
+		'Marek Basiul',
+		'grafika',
+		'linoryt',
+		'druk wypukły',
+		'druk transferowy',
+		'exlibris',
+		'artysta',
+		'Toruń',
+		'UMK',
+		'Wydział Sztuk Pięknych',
+	],
+	authors: [{ name: 'Marek Basiul' }],
 	openGraph: {
-		title: 'Marek Basiul - Artysta grafik',
-		description:
-			'Strona Marka Basiula - Artysty grafika, profesora Uniwersytetu Mikołaja Kopernika w Toruniu.',
+		title: 'Marek Basiul — Artysta grafik',
+		description,
 		url: 'https://mbasiul.art',
 		type: 'website',
 		locale: 'pl_PL',
 		images: [
 			{
-				url: '/strona_d/batszeba-linoryt.jpg',
+				url: '/og.jpg',
 				width: 1200,
 				height: 630,
-				alt: 'Marek Basiul - Batszeba, linoryt, 2008',
+				alt: 'Marek Basiul, Facie ad faciem I, linoryt, druk transferowy, 2006',
 			},
 		],
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: 'Marek Basiul - Artysta grafik',
-		description:
-			'Strona Marka Basiula - Artysty grafika, profesora Uniwersytetu Mikołaja Kopernika w Toruniu.',
-		images: ['/strona_d/batszeba-linoryt.jpg'],
+		title: 'Marek Basiul — Artysta grafik',
+		description,
+		images: ['/og.jpg'],
 	},
-	robots: {
-		index: true,
-		follow: true,
-	},
+	robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+	themeColor: '#0f0e0d',
+	width: 'device-width',
+	initialScale: 1,
+};
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: 'Marek Basiul',
+	jobTitle: 'Artysta grafik, profesor UMK',
+	image: 'https://mbasiul.art/prace/site/portret-900.webp',
+	url: 'https://mbasiul.art',
+	email: 'mailto:embas@wp.pl',
+	worksFor: {
+		'@type': 'EducationalOrganization',
+		name: 'Uniwersytet Mikołaja Kopernika w Toruniu',
+		url: 'https://www.umk.pl/',
+	},
+	knowsAbout: ['grafika', 'linoryt', 'druk wypukły', 'exlibris'],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="pl">
-			<head>
-				<meta charSet="UTF-8" />
-				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<meta
-					name="keywords"
-					content="grafika, Marek Basiul, sztuka, linoryt, artysta, Toruń, wystawy, tradycja, UMK, Sztuki Piękne"
-				/>
-				<meta name="author" content="Marek Basiul" />
-				<link rel="icon" href="/icon.jpg" />
-				{/* JSON-LD dla osoby */}
+		<html
+			lang="pl"
+			className={`${display.variable} ${sans.variable} ${mono.variable}`}
+		>
+			<body className="grain">
 				<script
 					type="application/ld+json"
-					dangerouslySetInnerHTML={{
-						__html: JSON.stringify({
-							'@context': 'https://schema.org',
-							'@type': 'Person',
-							name: 'Marek Basiul',
-							jobTitle: 'Artysta grafik, profesor UMK',
-							image: 'https://mbasiul.art/marekbasiul.jpg',
-							url: 'https://mbasiul.art',
-							sameAs: [
-								'https://www.instagram.com/...',
-								'https://www.linkedin.com/...',
-							],
-							worksFor: {
-								'@type': 'EducationalOrganization',
-								name: 'Uniwersytet Mikołaja Kopernika w Toruniu',
-								url: 'https://www.umk.pl/',
-							},
-							knowsAbout: [
-								'grafika',
-								'sztuka',
-								'linoryt',
-								'projektowanie graficzne',
-							],
-						}),
-					}}
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 				/>
-			</head>
-			<body className="w-full h-full antialiased bg-dark">{children}</body>
+				<MotionProvider>{children}</MotionProvider>
+			</body>
 		</html>
 	);
 }

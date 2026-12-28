@@ -1,0 +1,166 @@
+{
+	"duze/batszeba-linoryt": {
+		"w": 597,
+		"h": 424
+	},
+	"duze/exterior-3-linoryt": {
+		"w": 3218,
+		"h": 2421
+	},
+	"duze/exterior-4-linoryt": {
+		"w": 3309,
+		"h": 2524
+	},
+	"duze/exterior-5-linoryt": {
+		"w": 3316,
+		"h": 2481
+	},
+	"duze/exterior-6-linoryt": {
+		"w": 3348,
+		"h": 2478
+	},
+	"duze/exterior-7-linoryt": {
+		"w": 3433,
+		"h": 2559
+	},
+	"duze/interior-linoryt": {
+		"w": 3430,
+		"h": 2471
+	},
+	"duze/interior-zamkniety-linoryt": {
+		"w": 3330,
+		"h": 2566
+	},
+	"duze/judyta-linoryt": {
+		"w": 3556,
+		"h": 2472
+	},
+	"duze/lezaca-nieznajoma-linoryt": {
+		"w": 3433,
+		"h": 2551
+	},
+	"duze/transfiguracja-1-linoryt": {
+		"w": 477,
+		"h": 341
+	},
+	"duze/transfiguracja-2-linoryt": {
+		"w": 480,
+		"h": 338
+	},
+	"duze/transfiguracja-3-linoryt": {
+		"w": 484,
+		"h": 336
+	},
+	"duze/trzy-gracje-linoryt": {
+		"w": 4878,
+		"h": 3414
+	},
+	"duze/wenus-z-csw-linoryt": {
+		"w": 797,
+		"h": 567
+	},
+	"duze/zuzanna-linoryt": {
+		"w": 3585,
+		"h": 2554
+	},
+	"exlibris/batszeba-linoryt-tloczony": {
+		"w": 1295,
+		"h": 1299
+	},
+	"exlibris/ich-dwoje-linoryt-tloczony": {
+		"w": 861,
+		"h": 708
+	},
+	"exlibris/piotra-gojowego-exlibris-linoryt": {
+		"w": 522,
+		"h": 497
+	},
+	"exlibris/slawomira-grabowego-exl-linoryt": {
+		"w": 567,
+		"h": 1040
+	},
+	"exlibris/trojkacik-mse-linoryt-tloczony": {
+		"w": 1330,
+		"h": 1347
+	},
+	"male/e-albo-i-nie-linoryt": {
+		"w": 2715,
+		"h": 2214
+	},
+	"male/gdy-sie-konczy-dzien-linoryt": {
+		"w": 2784,
+		"h": 2322
+	},
+	"male/lux-in-tenebris-1": {
+		"w": 2411,
+		"h": 2430
+	},
+	"male/lux-in-tenebris-1a": {
+		"w": 2399,
+		"h": 2424
+	},
+	"male/lux-in-tenebris-2": {
+		"w": 2423,
+		"h": 2430
+	},
+	"male/lux-in-tenebris-3": {
+		"w": 1756,
+		"h": 1745
+	},
+	"male/lux-in-tenebris-5": {
+		"w": 2423,
+		"h": 2418
+	},
+	"male/tors-h-linoryt": {
+		"w": 1556,
+		"h": 1258
+	},
+	"male/wielkie-czarne-slonce-albo-zeppelin-2": {
+		"w": 2718,
+		"h": 2172
+	},
+	"male/zrodlo-albo-lzy-samsona-linoryt": {
+		"w": 1562,
+		"h": 1258
+	},
+	"site/portret": {
+		"w": 2547,
+		"h": 2541
+	},
+	"site/pracownia": {
+		"w": 6000,
+		"h": 3376
+	},
+	"wielkoformatowe/facie-ad-faciem-1-linoryt": {
+		"w": 1699,
+		"h": 1214
+	},
+	"wielkoformatowe/facie-ad-faciem-2-linoryt": {
+		"w": 3414,
+		"h": 2262
+	},
+	"wielkoformatowe/facie-ad-faciem-3-linoryt": {
+		"w": 6672,
+		"h": 4586
+	},
+	"wielkoformatowe/facie-ad-faciem-5-linoryt": {
+		"w": 1698,
+		"h": 1186
+	},
+	"wielkoformatowe/videmus-nunc-per-speculum-in-aenigmate-4-linoryt": {
+		"w": 15361,
+		"h": 6206
+	},
+	"wielkoformatowe/videmus-nunc-per-speculum-in-aenigmate-6-linoryt": {
+		"w": 11025,
+		"h": 6594
+	},
+	"wielkoformatowe/wenus-z-csw-albo-fragmenty-wiekszych-calosci-1-linoryt": {
+		"w": 4032,
+		"h": 3040
+	},
+	"wielkoformatowe/wenus-z-csw-albo-fragmenty-wiekszych-calosci-2-linoryt": {
+		"w": 3334,
+		"h": 3047
+	}
+}
